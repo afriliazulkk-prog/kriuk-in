@@ -14,7 +14,7 @@
     <title>Kriuk.in - Tahu Crispy & Jajanan Kriuk Taman Batu 10 Tanjungpinang</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Bricolage Grotesque (unik & bold) & Space Grotesk (modern clean) -->
+    <!-- Google Fonts: Bricolage Grotesque & Space Grotesk -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -25,15 +25,15 @@
             theme: {
                 extend: {
                     colors: {
-                        cheddar: '#FF6B00',     // Tangerine Pop (Menggugah selera, energi tinggi, bebas kuning)
+                        cheddar: '#FF6B00',
                         cheddarDark: '#CC5500',
-                        terracotta: '#E63946',  // Crimson Chili (Merah cabai ikonik, kuat & mudah diingat)
+                        terracotta: '#E63946',
                         terracottaDark: '#B81D2A',
-                        sage: '#00B894',        // Fresh Mint Emerald (Aksen segar kontras)
+                        sage: '#00B894',
                         sageLight: '#D1FAE5',
-                        cream: '#FFFBF5',       // Warm Alabaster (Bersih & hangat)
+                        cream: '#FFFBF5',
                         creamDark: '#F3ECE4',
-                        choco: '#0F172A',       // Deep Obsidian Navy (Teks super tajam & modern)
+                        choco: '#0F172A',
                     },
                     fontFamily: {
                         display: ['"Bricolage Grotesque"', 'sans-serif'],
@@ -50,7 +50,6 @@
             background-image: radial-gradient(#FF6B0018 1px, transparent 1px);
             background-size: 24px 24px;
         }
-        /* Efek 3D Neo-Brutalist Pop yang ikonik & mudah diingat */
         .btn-3d {
             border: 2px solid #0F172A;
             box-shadow: 0 5px 0 #0F172A;
@@ -68,33 +67,24 @@
             border: 2.5px solid #0F172A;
             box-shadow: 8px 8px 0 #0F172A;
         }
-        /* Custom subtle scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #FFFBF5;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #E63946;
-            border-radius: 10px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #FF6B00;
-        }
-        .blob-shape {
-            border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
-        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #FFFBF5; }
+        ::-webkit-scrollbar-thumb { background: #E63946; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #FF6B00; }
         @keyframes float {
             0%, 100% { transform: translateY(0px) rotate(-1deg); }
             50% { transform: translateY(-10px) rotate(1deg); }
         }
-        .animate-float {
-            animation: float 4s ease-in-out infinite;
-        }
+        .animate-float { animation: float 4s ease-in-out infinite; }
     </style>
 </head>
 <body class="font-sans antialiased overflow-x-hidden selection:bg-terracotta selection:text-white">
+    <!-- ================= NAVBAR ================= -->
+    <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-cheddar/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <a href="#beranda" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-cheddar to-terracotta flex items-center justify-center shadow-md group-hover:rotate-6 transition-transform">
                         <i data-lucide="flame" class="w-6 h-6 text-white fill-white/20"></i>
                     </div>
                     <div>
@@ -105,7 +95,6 @@
                     </div>
                 </a>
 
-                <!-- Desktop Navigation -->
                 <nav class="hidden md:flex items-center gap-8 font-medium text-sm text-choco/80">
                     <a href="#beranda" class="hover:text-terracotta transition-colors">Beranda</a>
                     <a href="#katalog" class="hover:text-terracotta transition-colors">Katalog</a>
@@ -116,7 +105,6 @@
                     <a href="#mitra" class="hover:text-terracotta transition-colors">Mitra UMKM</a>
                 </nav>
 
-                <!-- Cart Button & Mobile Menu Toggle -->
                 <div class="flex items-center gap-3">
                     <button onclick="toggleCartDrawer(true)" class="relative flex items-center gap-2 bg-terracotta hover:bg-terracottaDark text-white px-4 py-2.5 rounded-2xl font-semibold text-sm shadow-lg shadow-terracotta/25 transition-all active:scale-95">
                         <i data-lucide="shopping-bag" class="w-4 h-4"></i>
@@ -130,7 +118,6 @@
             </div>
         </div>
 
-        <!-- Mobile Dropdown Navigation -->
         <div id="mobile-menu" class="hidden md:hidden bg-cream border-t border-cheddar/20 px-4 pt-3 pb-5 space-y-2 shadow-lg">
             <a href="#beranda" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl font-medium hover:bg-cheddar/20 transition-colors">Beranda</a>
             <a href="#katalog" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl font-medium hover:bg-cheddar/20 transition-colors">Katalog Menu</a>
@@ -144,13 +131,11 @@
 
     <!-- ================= HERO SECTION ================= -->
     <section id="beranda" class="relative overflow-hidden pt-10 pb-16 lg:pt-16 lg:pb-24">
-        <!-- Decorative Background Blobs -->
         <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-cheddar/25 rounded-full blur-3xl -z-10"></div>
         <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 bg-sage/20 rounded-full blur-3xl -z-10"></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid lg:grid-cols-12 gap-12 items-center">
-                <!-- Left Copy -->
                 <div class="lg:col-span-7 text-center lg:text-left">
                     <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-cheddar/40 shadow-sm mb-6">
                         <span class="w-2.5 h-2.5 rounded-full bg-sage animate-pulse"></span>
@@ -173,7 +158,6 @@
                         </a>
                     </div>
 
-                    <!-- Mini Trust Badges -->
                     <div class="mt-10 pt-8 border-t border-cheddar/30 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-sm font-medium text-choco/80">
                         <div class="flex items-center gap-2">
                             <div class="w-8 h-8 rounded-xl bg-sage/15 text-sage flex items-center justify-center">
@@ -196,20 +180,17 @@
                     </div>
                 </div>
 
-                <!-- Right Hero Illustration Card -->
                 <div class="lg:col-span-5 relative flex justify-center">
                     <div class="relative w-full max-w-md">
-                        <!-- Main Card -->
                         <div class="bg-gradient-to-br from-terracotta via-orange-500 to-cheddar p-2.5 rounded-[2.5rem] card-3d rotate-2 hover:rotate-0 transition-transform duration-500">
                             <div class="bg-white rounded-[2rem] p-6 sm:p-8 text-center relative overflow-hidden border-2 border-choco">
                                 <div class="absolute -top-10 -right-10 w-32 h-32 bg-cream rounded-full"></div>
                                 <div class="relative z-10">
-                                    <!-- Custom SVG Illustration of Crispy Snacks -->
-                                    <div class="w-48 h-48 mx-auto mb-4 rounded-3xl bg-cream flex items-center justify-center border-2 border-choco shadow-inner animate-float">
-                                        <img src="https://placehold.co/320x320/E63946/FFFFFF?text=Tahu+Crispy+%F0%9F%94%A5" 
-                                             onerror="this.onerror=null; this.src='https://placehold.co/320x320/FF6B00/FFFFFF?text=Kriuk.in';"
-                                             alt="Tahu Crispy Kriuk.in" 
-                                             class="w-40 h-40 object-cover rounded-2xl shadow-md">
+                                    <div class="w-48 h-48 mx-auto mb-4 rounded-3xl bg-cream flex items-center justify-center border-2 border-choco shadow-inner animate-float overflow-hidden">
+                                        <img src="tahu%20crispy%201.jpeg"
+                                             onerror="this.onerror=null; this.src='https://placehold.co/320x320/E63946/FFFFFF?text=Tahu+Crispy';"
+                                             alt="Tahu Crispy Kriuk.in"
+                                             class="w-full h-full object-cover">
                                     </div>
                                     <div class="inline-block px-3 py-1 rounded-full bg-sage/15 text-sage font-bold text-xs mb-2">
                                         BEST SELLER TANJUNGPINANG
@@ -226,7 +207,6 @@
                             </div>
                         </div>
 
-                        <!-- Floating Badge -->
                         <div class="absolute -bottom-4 -left-4 bg-white px-4 py-3 rounded-2xl shadow-xl border border-cheddar/30 flex items-center gap-3">
                             <div class="w-10 h-10 rounded-xl bg-terracotta text-white flex items-center justify-center font-display font-bold text-sm">
                                 10K
@@ -250,10 +230,9 @@
                 <h2 class="font-display text-3xl sm:text-4xl font-bold text-choco mt-3 mb-3">
                     Katalog Jajanan <span class="text-terracotta">Serba Rp10.000</span>
                 </h2>
-                <p class="text-choco/75">Pilih menu favoritmu, tentukan rasa bumbu tabur yang bikin nagih, langsung masuk keranjang!</p>
+                <p class="text-choco/75">Pilih menu favoritmu, geser foto untuk lihat lebih jelas, lalu langsung masuk keranjang!</p>
             </div>
 
-            <!-- Grid Katalog Produk (4 Produk Reguler + Highlight Custom Mix) -->
             <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 <!-- Cards generated dynamically by JavaScript -->
             </div>
@@ -264,7 +243,6 @@
     <section id="custom-mix" class="py-16 lg:py-24 relative">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="bg-white rounded-[2.5rem] shadow-xl border-2 border-cheddar/50 overflow-hidden">
-                <!-- Header Banner -->
                 <div class="bg-gradient-to-r from-terracotta via-red-500 to-cheddar px-6 py-8 sm:px-10 text-white relative overflow-hidden border-b-2 border-choco">
                     <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div>
@@ -282,9 +260,7 @@
                     </div>
                 </div>
 
-                <!-- Builder Body -->
                 <div class="p-6 sm:p-10">
-                    <!-- Quick Preset Buttons -->
                     <div class="mb-6">
                         <p class="text-xs font-bold uppercase tracking-wider text-choco/60 mb-2.5">Contoh Racikan Cepat:</p>
                         <div class="flex flex-wrap gap-2">
@@ -303,9 +279,7 @@
                         </div>
                     </div>
 
-                    <!-- Allocation Controls -->
                     <div class="space-y-4 mb-8">
-                        <!-- Item 1: Tahu Crispy -->
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl bg-cream border border-cheddar/30">
                             <div class="flex items-center gap-3">
                                 <div class="w-12 h-12 rounded-xl bg-cheddar/30 flex items-center justify-center text-2xl">🟨</div>
@@ -321,7 +295,6 @@
                             </div>
                         </div>
 
-                        <!-- Item 2: Cimol -->
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl bg-cream border border-cheddar/30">
                             <div class="flex items-center gap-3">
                                 <div class="w-12 h-12 rounded-xl bg-sage/25 flex items-center justify-center text-2xl">⚪</div>
@@ -337,7 +310,6 @@
                             </div>
                         </div>
 
-                        <!-- Item 3: Otak-Otak Goreng -->
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl bg-cream border border-cheddar/30">
                             <div class="flex items-center gap-3">
                                 <div class="w-12 h-12 rounded-xl bg-terracotta/20 flex items-center justify-center text-2xl">🍢</div>
@@ -354,7 +326,6 @@
                         </div>
                     </div>
 
-                    <!-- Validator Progress Bar & Status -->
                     <div class="mb-8 p-5 rounded-2xl bg-creamDark/70 border border-choco/10">
                         <div class="flex items-center justify-between mb-2">
                             <span class="text-sm font-bold text-choco">Total Alokasi Racikan:</span>
@@ -369,13 +340,10 @@
                         </p>
                     </div>
 
-                    <!-- Flavor Picker & Add Button -->
                     <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
                         <div class="flex-1">
                             <label class="block text-sm font-bold text-choco mb-2">Pilih Rasa Bumbu Tabur:</label>
-                            <div id="mix-flavor-group" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                                <!-- Generated by JS -->
-                            </div>
+                            <div id="mix-flavor-group" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
                         </div>
                         <button id="btn-add-mix" onclick="addCustomMixToCart()" class="w-full md:w-auto px-8 py-4 rounded-2xl bg-terracotta hover:bg-terracottaDark disabled:bg-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed text-white font-display font-bold text-base shadow-lg shadow-terracotta/25 transition-all flex items-center justify-center gap-2 shrink-0">
                             <i data-lucide="shopping-cart" class="w-5 h-5"></i>
@@ -396,9 +364,9 @@
             <div class="grid lg:grid-cols-12 gap-10 items-center">
                 <div class="lg:col-span-5">
                     <div class="bg-white/15 backdrop-blur-md p-3 rounded-[2.5rem] border border-white/25">
-                        <img src="https://placehold.co/600x480/ECE3CE/3E2723?text=UMKM+Taman+Batu+10" 
-                             onerror="this.onerror=null; this.src='https://placehold.co/600x480/739072/FFFFFF?text=Mitra+Kriuk.in';"
-                             alt="Mitra UMKM Tahu Crispy Taman Batu 10" 
+                        <img src="foto%20outlet.jpg"
+                             onerror="this.onerror=null; this.src='https://placehold.co/600x480/ECE3CE/3E2723?text=UMKM+Taman+Batu+10';"
+                             alt="Mitra UMKM Tahu Crispy Taman Batu 10"
                              class="w-full h-72 sm:h-80 object-cover rounded-[2rem] shadow-lg">
                     </div>
                 </div>
@@ -406,7 +374,6 @@
                     <p class="text-white/85 text-sm sm:text-base leading-relaxed mb-6">
                         Setiap pesananmu tidak hanya memuaskan selera ngemil, tapi juga ikut mendukung perputaran ekonomi usaha kecil lokal di Kepulauan Riau menggunakan bahan baku segar pilihan setiap harinya.
                     </p>
-                    <!-- Poin Alasan Kemitraan (Mendukung PJBL) -->
                     <div class="bg-white/10 rounded-2xl p-4 sm:p-5 border border-white/20 mb-8 space-y-2 text-sm">
                         <p class="font-display font-bold text-cheddar text-base mb-1">Mengapa Kami Mengangkat UMKM Ini?</p>
                         <ul class="space-y-1.5 text-white/90 list-disc list-inside">
@@ -438,7 +405,6 @@
     <footer class="bg-choco text-cream/90 pt-16 pb-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-cream/15">
-                <!-- Brand -->
                 <div>
                     <div class="flex items-center gap-2.5 mb-4">
                         <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-cheddar to-terracotta flex items-center justify-center">
@@ -462,7 +428,6 @@
                     </div>
                 </div>
 
-                <!-- Lokasi & Jam Buka -->
                 <div>
                     <h4 class="font-display font-bold text-lg text-white mb-4">Lokasi & Jam Buka</h4>
                     <ul class="space-y-3 text-sm text-cream/75">
@@ -477,7 +442,6 @@
                     </ul>
                 </div>
 
-                <!-- Pengiriman Lokal -->
                 <div>
                     <h4 class="font-display font-bold text-lg text-white mb-4">Info Pengiriman & Bayar</h4>
                     <ul class="space-y-3 text-sm text-cream/75">
@@ -496,7 +460,6 @@
                     </ul>
                 </div>
 
-                <!-- Kontak Cepat -->
                 <div>
                     <h4 class="font-display font-bold text-lg text-white mb-4">Hubungi Kami</h4>
                     <p class="text-sm text-cream/75 mb-4">Ada pertanyaan atau mau pesan banyak untuk acara? Langsung chat <strong class="text-white">Admin</strong> kami ya.</p>
@@ -514,82 +477,76 @@
         </div>
     </footer>
 
-    <!-- ================= SLIDE-OVER CART & CHECKOUT DRAWER ================= -->
-    <div id="cart-backdrop" onclick="toggleCartDrawer(false)" class="fixed inset-0 bg-choco/50 backdrop-blur-sm z-50 hidden transition-opacity opacity-0"></div>
+    <!-- ================= CART DRAWER ================= -->
+    <div id="cart-backdrop" onclick="toggleCartDrawer(false)" class="fixed inset-0 bg-choco/50 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300"></div>
     <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-cream z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
-        <!-- Drawer Header -->
         <div class="px-6 py-5 bg-white border-b border-cheddar/30 flex items-center justify-between">
             <div class="flex items-center gap-2.5">
-                <i data-lucide="shopping-bag" class="w-5 h-5 text-terracotta"></i>
-                <h3 class="font-display font-bold text-xl text-choco">Keranjang Pesanan</h3>
+                <div class="w-9 h-9 rounded-xl bg-terracotta/15 text-terracotta flex items-center justify-center">
+                    <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="font-display font-bold text-lg text-choco leading-tight">Keranjang Belanja</h3>
+                    <p class="text-[11px] text-choco/60">Kriuk.in • Taman Batu 10</p>
+                </div>
             </div>
-            <button onclick="toggleCartDrawer(false)" class="p-2 rounded-xl hover:bg-creamDark text-choco/70 transition-colors" aria-label="Tutup Keranjang">
+            <button onclick="toggleCartDrawer(false)" class="w-9 h-9 rounded-xl bg-creamDark hover:bg-red-100 text-choco flex items-center justify-center transition-colors" aria-label="Tutup keranjang">
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
         </div>
 
-        <!-- Drawer Content (Scrollable) -->
-        <div class="flex-1 overflow-y-auto p-6 space-y-6">
-            <!-- Cart Items List -->
-            <div id="cart-items-container" class="space-y-3">
-                <!-- Populated by JS -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+        <div class="bg-white border-t border-cheddar/30 p-5 space-y-4">
+            <div id="checkout-form-section" class="hidden space-y-3">
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-[11px] font-bold text-choco/70 mb-1">Nama Pemesan *</label>
+                        <input id="cust-name" type="text" placeholder="Contoh: Rina" class="w-full px-3 py-2 rounded-xl bg-cream border border-cheddar/40 text-xs focus:outline-none focus:border-terracotta">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-choco/70 mb-1">Metode *</label>
+                        <select id="cust-method" class="w-full px-3 py-2 rounded-xl bg-cream border border-cheddar/40 text-xs font-semibold focus:outline-none focus:border-terracotta">
+                            <option value="Ambil Sendiri (Takeaway)">Ambil Sendiri</option>
+                            <option value="Antar / Ojek Online">Antar / Kurir</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold text-choco/70 mb-1">Alamat / Patokan *</label>
+                    <input id="cust-address" type="text" placeholder="Contoh: Dekat Taman Batu 10" class="w-full px-3 py-2 rounded-xl bg-cream border border-cheddar/40 text-xs focus:outline-none focus:border-terracotta">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold text-choco/70 mb-1">Catatan (Opsional)</label>
+                    <input id="cust-note" type="text" placeholder="Contoh: Jangan terlalu pedas" class="w-full px-3 py-2 rounded-xl bg-cream border border-cheddar/40 text-xs focus:outline-none focus:border-terracotta">
+                </div>
             </div>
 
-            <!-- Checkout Form (Hidden if cart empty) -->
-            <div id="checkout-form-section" class="hidden pt-4 border-t border-cheddar/30 space-y-4">
-                <h4 class="font-display font-bold text-base text-choco flex items-center gap-2">
-                    <i data-lucide="file-text" class="w-4 h-4 text-sage"></i>
-                    Data Pengiriman / Ambil Sendiri
-                </h4>
-                <div>
-                    <label class="block text-xs font-bold text-choco/80 mb-1">Nama Pemesan *</label>
-                    <input type="text" id="cust-name" placeholder="Contoh: Rina / Budi" class="w-full px-4 py-2.5 rounded-xl bg-white border border-cheddar/50 focus:border-terracotta focus:outline-none text-sm">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-choco/80 mb-1">Metode Pengambilan *</label>
-                    <select id="cust-method" class="w-full px-4 py-2.5 rounded-xl bg-white border border-cheddar/50 focus:border-terracotta focus:outline-none text-sm">
-                        <option value="Antar (Kurir Lokal Tanjungpinang)">Antar (Kurir Lokal Tanjungpinang)</option>
-                        <option value="Ambil Sendiri di Taman Batu 10">Ambil Sendiri di Taman Batu 10</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-choco/80 mb-1">Alamat Lengkap di Tanjungpinang *</label>
-                    <textarea id="cust-address" rows="2" placeholder="Contoh: Jl. DI Panjaitan Km. 9, Perum..., atau patokan dekat..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-cheddar/50 focus:border-terracotta focus:outline-none text-sm"></textarea>
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-choco/80 mb-1">Catatan Tambahan (Opsional)</label>
-                    <input type="text" id="cust-note" placeholder="Contoh: Bumbu dipisah / sambal jangan terlalu pedas" class="w-full px-4 py-2.5 rounded-xl bg-white border border-cheddar/50 focus:border-terracotta focus:outline-none text-sm">
-                </div>
+            <div class="flex items-center justify-between pt-2 border-t border-creamDark">
+                <span class="text-sm font-semibold text-choco/70">Total Pesanan:</span>
+                <span id="cart-subtotal" class="font-display font-bold text-xl text-terracotta">Rp0</span>
             </div>
-        </div>
 
-        <!-- Drawer Footer -->
-        <div class="p-6 bg-white border-t border-cheddar/30 space-y-3">
-            <div class="flex items-center justify-between">
-                <span class="text-sm font-semibold text-choco/70">Total Subtotal:</span>
-                <span id="cart-subtotal" class="font-display font-bold text-2xl text-terracotta">Rp0</span>
-            </div>
-            <button id="btn-checkout-wa" onclick="checkoutWhatsApp()" disabled class="w-full py-4 rounded-2xl bg-sage hover:bg-emerald-600 disabled:bg-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed text-white font-display font-bold text-base shadow-lg transition-all flex items-center justify-center gap-2">
+            <button id="btn-checkout-wa" onclick="checkoutWhatsApp()" disabled class="w-full py-3.5 rounded-2xl bg-sage hover:bg-emerald-600 disabled:bg-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed text-white font-display font-bold text-sm shadow-lg transition-all flex items-center justify-center gap-2">
                 <i data-lucide="message-circle" class="w-5 h-5"></i>
-                Kirim Pesanan ke WhatsApp
+                Pesan via WhatsApp
             </button>
         </div>
     </aside>
 
-    <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-choco text-white px-5 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-semibold z-[60] pointer-events-none opacity-0 translate-y-4 transition-all duration-300 flex items-center gap-2">
-        <i data-lucide="check-circle-2" class="w-4 h-4 text-sage shrink-0"></i>
-        <span id="toast-msg">Berhasil ditambahkan!</span>
+    <!-- ================= TOAST NOTIFICATION ================= -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] bg-choco text-white px-5 py-3 rounded-2xl shadow-xl text-xs font-semibold flex items-center gap-2 opacity-0 translate-y-4 pointer-events-none transition-all duration-300">
+        <i data-lucide="check-circle" class="w-4 h-4 text-sage"></i>
+        <span id="toast-msg">Ditambahkan!</span>
     </div>
 
     <!-- ================= JAVASCRIPT ================= -->
     <script>
-        // Daftar Rasa Bumbu Tabur & Level Pedas Tahu Gejrot
         const WA_NUMBER = '6285763929245';
         const FLAVORS = ['Jagung Bakar', 'Balado', 'Jagung Manis', 'Barbeque (BBQ)'];
-        const SPICE_LEVELS = ['Tidak Pedas', 'Pedas Sedang', 'Pedas Nampol', 'Pedas Gila / Level Setan'];
+        const SPICE_LEVELS = ['Tidak Pedas', 'Sedang', 'Pedas Nampol', 'Super Pedas'];
 
-        // Data Produk Katalog Reguler
+        // Data Produk Katalog Reguler (Multi-Foto Interaktif)
         const PRODUCTS = [
             {
                 id: 'tahu-crispy',
@@ -598,7 +555,12 @@
                 desc: 'Potongan tahu kotak kecil ala Tahu Sumedang berbalut adonan tepung krispi gurih, digoreng dadakan sampai renyah!',
                 hasFlavor: true,
                 badge: 'Terlaris',
-                img: 'https://placehold.co/400x300/E63946/FFFFFF?text=Tahu+Crispy'
+                imgs: [
+                    'tahu%20crispy%201.jpeg',
+                    'tahu%20crispy%202.jpeg',
+                    'tahu%20crispy%203.jpeg'
+                ],
+                fallback: 'https://placehold.co/400x300/E63946/FFFFFF?text=Tahu+Crispy'
             },
             {
                 id: 'cimol',
@@ -607,7 +569,11 @@
                 desc: 'Cimol ukuran kecil-kecil yang lembut & kenyal khas Jawa Barat, disajikan hangat bertabur bumbu melimpah.',
                 hasFlavor: true,
                 badge: 'Favorit',
-                img: 'https://placehold.co/400x300/FF6B00/FFFFFF?text=Cimol+Kenyal'
+                imgs: [
+                    'cimol%202.jpeg',
+                    'cimol%201.jpeg'
+                ],
+                fallback: 'https://placehold.co/400x300/FF6B00/FFFFFF?text=Cimol+Kenyal'
             },
             {
                 id: 'otak-otak',
@@ -616,7 +582,11 @@
                 desc: 'Potongan otak-otak ikan goreng renyah beraroma sedap, pas dimakan santai pakai bumbu tabur favoritmu.',
                 hasFlavor: true,
                 badge: 'Gurih',
-                img: 'https://placehold.co/400x300/0F172A/FFFFFF?text=Otak-Otak'
+                imgs: [
+                    'otak-otak%20goreng%202.jpeg',
+                    'otak-otak%20goreng%201.jpeg'
+                ],
+                fallback: 'https://placehold.co/400x300/0F172A/FFFFFF?text=Otak-Otak'
             },
             {
                 id: 'tahu-gejrot',
@@ -626,55 +596,115 @@
                 hasFlavor: false,
                 hasSpice: true,
                 badge: 'Segar Pedas',
-                img: 'https://placehold.co/400x300/00B894/FFFFFF?text=Tahu+Gejrot'
+                imgs: [
+                    'tahu%20gejrot%201.jpeg',
+                    'tahu%20gejrot%202.jpeg'
+                ],
+                fallback: 'https://placehold.co/400x300/00B894/FFFFFF?text=Tahu+Gejrot'
             }
         ];
 
         // State Aplikasi
         let cart = [];
-        let selectedProductFlavors = {
-            'tahu-crispy': [FLAVORS[0]],
-            'cimol': [FLAVORS[1]],
-            'otak-otak': [FLAVORS[3]]
+        let productSlideIndex = {
+            'tahu-crispy': 0,
+            'cimol': 0,
+            'otak-otak': 0,
+            'tahu-gejrot': 0
         };
-        let selectedSpiceLevel = SPICE_LEVELS[2]; // Default: Pedas Nampol
+        let touchStartX = 0;
+        let selectedProductFlavors = {
+            'tahu-crispy': ['Jagung Bakar'],
+            'cimol': ['Balado'],
+            'otak-otak': ['Barbeque (BBQ)']
+        };
+        let selectedSpiceLevel = 'Pedas Nampol';
         let mixState = {
             tahu: 3000,
             cimol: 3000,
             otak: 4000,
-            flavors: [FLAVORS[0]]
+            flavors: ['Jagung Bakar']
         };
 
-        // Helper Format Rupiah
         function formatRp(num) {
-            return 'Rp' + num.toLocaleString('id-ID');
+            return 'Rp' + Number(num || 0).toLocaleString('id-ID');
         }
 
-        // Toggle Pilih 1 atau Mix 2 Rasa pada Produk Katalog
         function toggleProductFlavor(productId, flavor) {
             const list = selectedProductFlavors[productId];
+            if (!list) return;
             const idx = list.indexOf(flavor);
             if (idx > -1) {
                 if (list.length > 1) list.splice(idx, 1);
             } else {
                 if (list.length >= 2) {
-                    list.shift(); // Ganti rasa paling lama agar maksimal mix 2 rasa
-                    showToast('Maksimal mix 2 rasa per porsi ya!');
+                    list.shift();
+                    showToast('Maksimal mix 2 rasa bumbu ya!');
                 }
                 list.push(flavor);
             }
             renderCatalog();
         }
 
-        // Render Katalog Produk
+        // Fungsi Geser/Klik Foto pada Kartu Produk
+        function changeSlide(productId, delta, event) {
+            if (event) event.stopPropagation();
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product || product.imgs.length <= 1) return;
+            const len = product.imgs.length;
+            productSlideIndex[productId] = ((productSlideIndex[productId] || 0) + delta + len) % len;
+            renderCatalog();
+        }
+
+        function setSlide(productId, index, event) {
+            if (event) event.stopPropagation();
+            productSlideIndex[productId] = index;
+            renderCatalog();
+        }
+
+        function handleTouchStart(e) {
+            touchStartX = e.changedTouches[0].screenX;
+        }
+
+        function handleTouchEnd(e, productId) {
+            const touchEndX = e.changedTouches[0].screenX;
+            const diff = touchStartX - touchEndX;
+            if (Math.abs(diff) > 35) {
+                changeSlide(productId, diff > 0 ? 1 : -1);
+            }
+        }
+
         function renderCatalog() {
             const container = document.getElementById('catalog-grid');
-            container.innerHTML = PRODUCTS.map(p => `
+            container.innerHTML = PRODUCTS.map(p => {
+                const currentIdx = productSlideIndex[p.id] || 0;
+                const currentImg = p.imgs[currentIdx];
+                return `
                 <article class="bg-white rounded-3xl shadow-md hover:shadow-xl border border-cheddar/25 overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1">
-                    <div class="relative overflow-hidden">
-                        <img src="${p.img}" onerror="this.onerror=null; this.src='https://placehold.co/400x300/F5B041/3E2723?text=Kriuk.in';" alt="${p.name}" class="w-full h-48 object-cover">
-                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 backdrop-blur-sm text-choco font-bold text-xs shadow-sm">${p.badge}</span>
-                        <span class="absolute bottom-3 right-3 px-3 py-1 rounded-xl bg-terracotta text-white font-display font-bold text-sm shadow-md">${formatRp(p.price)}</span>
+                    <div class="relative overflow-hidden group cursor-pointer select-none"
+                         onclick="changeSlide('${p.id}', 1)"
+                         ontouchstart="handleTouchStart(event)"
+                         ontouchend="handleTouchEnd(event, '${p.id}')">
+                        <img src="${currentImg}" onerror="this.onerror=null; this.src='${p.fallback}';" alt="${p.name}" class="w-full h-48 object-cover transition-all duration-300">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 backdrop-blur-sm text-choco font-bold text-xs shadow-sm z-10">${p.badge}</span>
+                        <span class="absolute bottom-3 right-3 px-3 py-1 rounded-xl bg-terracotta text-white font-display font-bold text-sm shadow-md z-10">${formatRp(p.price)}</span>
+                        
+                        ${p.imgs.length > 1 ? `
+                            <button type="button" onclick="changeSlide('${p.id}', -1, event)" aria-label="Foto sebelumnya"
+                                class="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/85 hover:bg-white text-choco shadow-md flex items-center justify-center transition-all opacity-90 sm:opacity-0 sm:group-hover:opacity-100 z-10">
+                                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                            </button>
+                            <button type="button" onclick="changeSlide('${p.id}', 1, event)" aria-label="Foto berikutnya"
+                                class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/85 hover:bg-white text-choco shadow-md flex items-center justify-center transition-all opacity-90 sm:opacity-0 sm:group-hover:opacity-100 z-10">
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </button>
+                            <div class="absolute bottom-3 left-3 flex items-center gap-1.5 bg-choco/50 backdrop-blur-sm px-2 py-1 rounded-full z-10">
+                                ${p.imgs.map((_, i) => `
+                                    <button type="button" onclick="setSlide('${p.id}', ${i}, event)" aria-label="Foto ${i + 1}"
+                                        class="w-2 h-2 rounded-full transition-all ${i === currentIdx ? 'bg-cheddar w-4' : 'bg-white/70 hover:bg-white'}"></button>
+                                `).join('')}
+                            </div>
+                        ` : ''}
                     </div>
                     <div class="p-5 flex-1 flex flex-col">
                         <h3 class="font-display font-bold text-xl text-choco mb-1.5">${p.name}</h3>
@@ -705,11 +735,10 @@
                         </button>
                     </div>
                 </article>
-            `).join('');
+            `;}).join('');
             lucide.createIcons();
         }
 
-        // Render Tombol Rasa pada Custom Mix (Boleh 1 atau Mix 2 Rasa)
         function renderMixFlavors() {
             const container = document.getElementById('mix-flavor-group');
             container.innerHTML = FLAVORS.map(f => {
@@ -736,7 +765,6 @@
             renderMixFlavors();
         }
 
-        // Logic Custom Mix
         function adjustMix(item, delta) {
             const newVal = mixState[item] + delta;
             if (newVal < 0 || newVal > 10000) return;
@@ -795,7 +823,6 @@
             lucide.createIcons();
         }
 
-        // Tambah Produk Reguler ke Keranjang
         function addProductToCart(productId) {
             const p = PRODUCTS.find(item => item.id === productId);
             const flavor = p.hasFlavor ? selectedProductFlavors[productId].join(' + ') : `Kuah Gula Merah (${selectedSpiceLevel})`;
@@ -821,7 +848,6 @@
             showToast(`${p.name} (${flavor}) ditambahkan!`);
         }
 
-        // Tambah Custom Mix ke Keranjang
         function addCustomMixToCart() {
             const total = mixState.tahu + mixState.cimol + mixState.otak;
             if (total !== 10000) return;
@@ -854,7 +880,6 @@
             showToast(`Custom Mix (${flavorText}) ditambahkan!`);
         }
 
-        // Ubah Kuantitas Keranjang
         function updateCartQty(key, delta) {
             const idx = cart.findIndex(c => c.key === key);
             if (idx === -1) return;
@@ -865,7 +890,6 @@
             updateCartUI();
         }
 
-        // Render UI Keranjang
         function updateCartUI() {
             const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
             const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
@@ -913,7 +937,6 @@
             lucide.createIcons();
         }
 
-        // Checkout ke WhatsApp
         function checkoutWhatsApp() {
             if (cart.length === 0) return;
             const name = document.getElementById('cust-name').value.trim();
@@ -951,7 +974,6 @@
             window.open(url, '_blank');
         }
 
-        // Toggle Drawer Keranjang
         function toggleCartDrawer(show) {
             const backdrop = document.getElementById('cart-backdrop');
             const drawer = document.getElementById('cart-drawer');
@@ -970,13 +992,10 @@
             }
         }
 
-        // Toggle Mobile Menu
         function toggleMobileMenu() {
-            const menu = document.getElementById('mobile-menu');
-            menu.classList.toggle('hidden');
+            document.getElementById('mobile-menu').classList.toggle('hidden');
         }
 
-        // Toast Notification
         let toastTimer;
         function showToast(msg) {
             const toast = document.getElementById('toast');
@@ -988,7 +1007,6 @@
             }, 2600);
         }
 
-        // Initialize on load
         window.onload = function () {
             renderCatalog();
             renderMixFlavors();
