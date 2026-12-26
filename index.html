@@ -2,11 +2,12 @@
 <html lang="id" class="scroll-smooth">
 <head>
     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N4DZMNDF"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZYJSDT1K7G"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
+      gtag('config', 'G-ZYJSDT1K7G');
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -813,6 +814,9 @@
                     qty: 1
                 });
             }
+            if (typeof gtag === 'function') {
+                gtag('event', 'add_to_cart', { item_name: p.name, flavor: flavor });
+            }
             updateCartUI();
             showToast(`${p.name} (${flavor}) ditambahkan!`);
         }
@@ -842,6 +846,9 @@
                     details: composition,
                     qty: 1
                 });
+            }
+            if (typeof gtag === 'function') {
+                gtag('event', 'add_to_cart', { item_name: 'Custom Mix', flavor: flavorText });
             }
             updateCartUI();
             showToast(`Custom Mix (${flavorText}) ditambahkan!`);
@@ -928,6 +935,9 @@
             });
 
             const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            if (typeof gtag === 'function') {
+                gtag('event', 'checkout_whatsapp', { value: subtotal, currency: 'IDR' });
+            }
             message += `\n*Total Pesanan:* ${formatRp(subtotal)}\n`;
             message += `────────────────────\n`;
             message += `*Nama:* ${name}\n`;
